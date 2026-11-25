@@ -5,6 +5,8 @@ import {
   Grid,
   Stack,
   Button,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import CodeIcon from '@mui/icons-material/Code';
 import DnsIcon from '@mui/icons-material/Dns';
@@ -24,10 +26,13 @@ import {
 import SkillsMarquee from './skills/SkillsMarquee';
 import MernPipelineCard from './skills/MernPipelineCard';
 import SkillCategoryCard from './skills/SkillCategoryCard';
+import MobileSkillsShowcase from './skills/MobileSkillsShowcase';
 
 export default function Skills() {
   const [activeTab, setActiveTab] = useState('all');
   const { skills } = portfolioData;
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up('md'), { noSsr: true });
 
   const categoryCards = [
     {
@@ -69,7 +74,7 @@ export default function Skills() {
       id="skills"
       component="section"
       sx={{
-        py: { xs: 6, sm: 7, md: 8, lg: 9 },
+        py: { xs: 4, sm: 5, md: 8, lg: 9 },
         position: 'relative',
         backgroundColor: '#ffffff',
         overflow: 'hidden',
@@ -112,16 +117,22 @@ export default function Skills() {
             icon={<TerminalIcon sx={{ fontSize: '0.95rem', color: 'primary.main' }} />}
             title={<>Technical Skills <span className="text-gradient">I Know</span></>}
             subtitle="A comprehensive overview of the technical skills, frameworks, databases, and developer tools I have mastered and applied in building full-stack web applications."
+            sx={{ mb: { xs: 2, sm: 2.5, md: 4.5 } }}
           />
 
           {/* Category Filter Pills */}
           <Stack
             direction="row"
-            spacing={1}
-            justifyContent="center"
-            flexWrap="wrap"
+            spacing={{ xs: 0.75, md: 1 }}
+            justifyContent={{ xs: 'flex-start', sm: 'center' }}
+            flexWrap={{ xs: 'nowrap', md: 'wrap' }}
             useFlexGap
-            sx={{ mb: { xs: 3.5, sm: 4, md: 4.5 } }}
+            sx={{
+              mb: { xs: 2, sm: 2.5, md: 4.5 },
+              overflowX: { xs: 'auto', md: 'visible' },
+              pb: { xs: 0.5, md: 0 },
+              '&::-webkit-scrollbar': { display: 'none' },
+            }}
           >
             {bentoCategories.map((cat) => {
               const active = activeTab === cat.id;
@@ -132,10 +143,12 @@ export default function Skills() {
                   variant={active ? 'contained' : 'outlined'}
                   size="small"
                   sx={{
+                    flexShrink: 0,
+                    whiteSpace: 'nowrap',
                     borderRadius: '20px',
-                    px: 2.2,
-                    py: 0.7,
-                    fontSize: '0.85rem',
+                    px: { xs: 1.5, md: 2.2 },
+                    py: { xs: 0.45, md: 0.7 },
+                    fontSize: { xs: '0.76rem', md: '0.85rem' },
                     fontWeight: 600,
                     textTransform: 'none',
                     bgcolor: active ? 'primary.main' : '#f8fafc',
@@ -162,40 +175,44 @@ export default function Skills() {
           <SkillsMarquee items={skills} />
         </ScrollReveal>
 
-        {/* Bento Grid Architecture */}
-        <Grid container spacing={3}>
-          {/* Card 1: Primary Full-Stack MERN Architecture */}
-          {(activeTab === 'all' || activeTab === 'frontend' || activeTab === 'backend') && (
-            <Grid item xs={12}>
-              <ScrollReveal delay={0.1}>
-                <MernPipelineCard />
-              </ScrollReveal>
-            </Grid>
-          )}
-
-          {/* Cards 2-5: Category Cards */}
-          {categoryCards
-            .filter((c) => activeTab === 'all' || activeTab === c.id)
-            .map((card, idx) => (
-              <Grid
-                item
-                xs={12}
-                md={activeTab === 'all' ? 6 : 8}
-                key={card.id}
-                sx={{ display: 'flex', mx: activeTab === 'all' ? 0 : 'auto' }}
-              >
-                <ScrollReveal delay={0.1 + idx * 0.05} sx={{ width: '100%', height: '100%', display: 'flex' }}>
-                  <SkillCategoryCard
-                    title={card.title}
-                    subtitle={card.subtitle}
-                    categoryBadge={card.categoryBadge}
-                    icon={card.icon}
-                    skills={card.skills}
-                  />
+        {/* Desktop Bento Grid Architecture vs Mobile Compact Showcase */}
+        {isDesktop ? (
+          <Grid container spacing={3}>
+            {/* Card 1: Primary Full-Stack MERN Architecture */}
+            {(activeTab === 'all' || activeTab === 'frontend' || activeTab === 'backend') && (
+              <Grid item xs={12}>
+                <ScrollReveal delay={0.1}>
+                  <MernPipelineCard />
                 </ScrollReveal>
               </Grid>
-            ))}
-        </Grid>
+            )}
+
+            {/* Cards 2-5: Category Cards */}
+            {categoryCards
+              .filter((c) => activeTab === 'all' || activeTab === c.id)
+              .map((card, idx) => (
+                <Grid
+                  item
+                  xs={12}
+                  md={activeTab === 'all' ? 6 : 8}
+                  key={card.id}
+                  sx={{ display: 'flex', mx: activeTab === 'all' ? 0 : 'auto' }}
+                >
+                  <ScrollReveal delay={0.1 + idx * 0.05} sx={{ width: '100%', height: '100%', display: 'flex' }}>
+                    <SkillCategoryCard
+                      title={card.title}
+                      subtitle={card.subtitle}
+                      categoryBadge={card.categoryBadge}
+                      icon={card.icon}
+                      skills={card.skills}
+                    />
+                  </ScrollReveal>
+                </Grid>
+              ))}
+          </Grid>
+        ) : (
+          <MobileSkillsShowcase activeTab={activeTab} categoryCards={categoryCards} />
+        )}
       </Container>
     </Box>
   );

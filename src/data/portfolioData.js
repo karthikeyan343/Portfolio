@@ -5,7 +5,7 @@ export const portfolioData = {
     title: "Software Developer",
     subtitle: "MERN Stack Developer | React.js & Node.js",
     bio: "B.Tech IT graduate and MERN Stack Developer with 3 months of industry experience as a Frontend SDE Intern at ES EthicSecur SofTec, developing live projects with React.js, TypeScript, and Material UI. Skilled in building responsive full-stack applications with Node.js, Express.js, MongoDB, REST APIs, authentication, and cloud deployment.",
-    avatar: "/asset/karthikeyan-hd-cutout.png",
+    avatar: "/asset/karthikeyan-hero.png",
     resume: "/asset/Karthikeyan_S_Resume.pdf",
     email: "karthikeyanshankar2004@gmail.com",
     phone: "9655942705",

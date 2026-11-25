@@ -34,35 +34,7 @@ export default function Hero() {
         pb: { xs: 8, md: 6 },
       }}
     >
-      {/* Background ambient radial glow blobs */}
-      <Box
-        className="animate-pulse-slow"
-        sx={{
-          position: 'absolute',
-          width: { xs: '18rem', md: '28rem' },
-          height: { xs: '18rem', md: '28rem' },
-          borderRadius: '50%',
-          top: { xs: '10%', md: '15%' },
-          left: { xs: '-6rem', md: '-10rem' },
-          background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0) 70%)',
-          filter: 'blur(45px)',
-          pointerEvents: 'none',
-        }}
-      />
-      <Box
-        className="animate-pulse-slow"
-        sx={{
-          position: 'absolute',
-          width: { xs: '16rem', md: '26rem' },
-          height: { xs: '16rem', md: '26rem' },
-          borderRadius: '50%',
-          bottom: '10%',
-          right: { xs: '-5rem', md: '-8rem' },
-          background: 'radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(56, 189, 248, 0) 70%)',
-          filter: 'blur(50px)',
-          pointerEvents: 'none',
-        }}
-      />
+
 
       <Container maxWidth="xl" sx={{ position: 'relative', zIndex: 1, px: { xs: 2, sm: 3, md: 4, lg: 5 } }}>
         <Grid container spacing={{ xs: 4, md: 5, lg: 6 }} alignItems="center">

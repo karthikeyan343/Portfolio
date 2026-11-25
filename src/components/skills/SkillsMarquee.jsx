@@ -8,8 +8,8 @@ export default function SkillsMarquee({ items }) {
   return (
     <Box
       sx={{
-        mb: { xs: 3.5, sm: 4, md: 4.5 },
-        py: 1.5,
+        mb: { xs: 2, sm: 2.5, md: 4.5 },
+        py: { xs: 1, sm: 1.2, md: 1.5 },
         px: 0,
         borderRadius: '16px',
         background: '#f8fafc',
